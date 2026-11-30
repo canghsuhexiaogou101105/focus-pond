@@ -2,6 +2,20 @@
 
 一个使用 Godot 4.7 制作的 2D 像素桌面陪伴小游戏。窗口采用无系统边框设计，默认置顶；左侧是一片会呼吸的小池塘，右侧记录今日任务并让小树随完成进度成长。
 
+## 在线地址
+
+Web 版已经发布到 GitHub Pages：
+
+```text
+https://canghsuhexiaogou101105.github.io/focus-pond/
+```
+
+源码仓库：
+
+```text
+https://github.com/canghsuhexiaogou101105/focus-pond
+```
+
 ## 运行方式
 
 ```bash
@@ -24,6 +38,7 @@ open -a Godot "/Users/cangshuhexiaogou/Desktop/图片/focus-pond/project.godot"
 - 小树共有 7 个视觉阶段：幼芽、新叶、小树、舒展、开花、结果、满枝。
 - 顶部像素标题栏支持拖动窗口、切换置顶、最小化和关闭。
 - 中英文界面统一使用 Fusion Pixel 12px 简体中文像素字体，界面采用方形边框、硬阴影和 0 圆角。
+- Web 版在窄屏下切换为「池塘 / 今日任务」双页面布局，手机竖屏可正常操作。
 
 ## 工程结构
 
