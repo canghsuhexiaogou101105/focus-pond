@@ -4,7 +4,7 @@
 
 ## 在线地址
 
-Web 版已经发布到 GitHub Pages：
+Web 版已经发布到 GitHub Pages。线上版本使用原生 HTML、CSS 和 Canvas 2D 实现，避免下载约 38 MB 的 Godot WebAssembly：
 
 ```text
 https://canghsuhexiaogou101105.github.io/focus-pond/
@@ -39,6 +39,7 @@ open -a Godot "/Users/cangshuhexiaogou/Desktop/图片/focus-pond/project.godot"
 - 顶部像素标题栏支持拖动窗口、切换置顶、最小化和关闭。
 - 中英文界面统一使用 Fusion Pixel 12px 简体中文像素字体，界面采用方形边框、硬阴影和 0 圆角。
 - Web 版在窄屏下切换为「池塘 / 今日任务」双页面布局，手机竖屏可正常操作。
+- Web 版与 Godot 桌面版共享相同的玩法、存档逻辑和像素视觉，但 Web 端不依赖 WASM。
 
 ## 工程结构
 
@@ -57,6 +58,14 @@ focus-pond/
 │   ├── pond_view.gd
 │   ├── tree_view.gd
 │   └── fish_icon.gd
+├── web/
+│   └── shell.html
+├── web-lite/
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   ├── icon.svg
+│   └── assets/
 └── tests/
     ├── smoke_test.gd
     └── capture_catch.gd
