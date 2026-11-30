@@ -1,223 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="theme-color" content="#142a2f">
-	<title>专注鱼塘</title>
-	<style>
-		:root {
-			color-scheme: dark;
-			background: #142a2f;
-			font-family: "SFMono-Regular", "Cascadia Mono", "Noto Sans Mono", monospace;
-		}
-
-		html,
-		body,
-		#canvas {
-			width: 100%;
-			height: 100%;
-			margin: 0;
-			padding: 0;
-			border: 0;
-		}
-
-		html,
-		body {
-			overflow: hidden;
-			touch-action: none;
-			overscroll-behavior: none;
-		}
-
-		body {
-			position: fixed;
-			inset: 0;
-			background:
-				linear-gradient(#142a2f 0 0) padding-box,
-				repeating-linear-gradient(0deg, rgba(104, 168, 140, 0.04) 0 2px, transparent 2px 6px);
-		}
-
-		body::before,
-		body::after {
-			content: "";
-			position: fixed;
-			z-index: 4;
-			pointer-events: none;
-			inset: 0;
-		}
-
-		body::before {
-			border: 8px solid #0b2024;
-			box-shadow: inset 0 0 0 2px rgba(132, 181, 156, 0.35);
-		}
-
-		body::after {
-			background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px);
-			mix-blend-mode: screen;
-			opacity: 0.35;
-		}
-
-		#canvas {
-			display: block;
-			outline: none;
-			image-rendering: pixelated;
-			image-rendering: crisp-edges;
-		}
-
-		#status {
-			position: fixed;
-			inset: 8px;
-			z-index: 5;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			background: #142a2f;
-			image-rendering: pixelated;
-		}
-
-		#loading {
-			width: min(360px, calc(100vw - 56px));
-			padding: 20px;
-			border: 3px solid #0b2024;
-			background: #f3e8ce;
-			box-shadow: 6px 6px 0 #0b2024;
-			color: #21383b;
-			text-align: center;
-		}
-
-		.loading-mark {
-			margin-bottom: 12px;
-			color: #b64d40;
-			font-size: 12px;
-			font-weight: 700;
-			letter-spacing: 1px;
-		}
-
-		.loading-title {
-			margin: 0 0 14px;
-			font-size: 24px;
-			line-height: 1.2;
-		}
-
-		#status-progress {
-			display: none;
-			width: 100%;
-			height: 12px;
-			border: 2px solid #21383b;
-			background: #d6e5c8;
-		}
-
-		#status-progress::-webkit-progress-bar {
-			background: #d6e5c8;
-		}
-
-		#status-progress::-webkit-progress-value {
-			background: #68a88c;
-		}
-
-		#status-progress::-moz-progress-bar {
-			background: #68a88c;
-		}
-
-		#status-notice {
-			display: none;
-			margin-top: 14px;
-			padding: 10px;
-			border: 2px solid #b64d40;
-			background: #f4ded0;
-			color: #6e302b;
-			font-size: 12px;
-			line-height: 1.6;
-			text-align: left;
-			white-space: pre-wrap;
-		}
-
-		noscript {
-			position: fixed;
-			inset: 0;
-			z-index: 10;
-			display: grid;
-			place-items: center;
-			background: #142a2f;
-			color: #f3e8ce;
-		}
-	</style>
-	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+	<meta name="description" content="一个小池塘，一段专注时间，一棵随任务成长的小树。">
+	<title>专注鱼塘 · 桌面陪伴</title>
+	<link rel="icon" href="icon.svg" type="image/svg+xml">
+	<link rel="preload" href="assets/fusion-pixel-12px.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-	<canvas id="canvas">你的浏览器不支持 Canvas。</canvas>
-	<noscript>需要启用 JavaScript 才能进入专注鱼塘。</noscript>
+<body data-view="pond">
+	<main class="game-shell">
+		<header class="titlebar">
+			<div class="brand"><span class="brand-mark" aria-hidden="true">▦</span> FOCUS POND</div>
+			<div class="titlebar-line" aria-hidden="true"></div>
+			<span class="web-badge">WEB LITE</span>
+		</header>
 
-	<div id="status">
-		<div id="loading">
-			<div class="loading-mark">FOCUS POND // LOADING</div>
-			<h1 class="loading-title">专注鱼塘</h1>
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
+		<nav class="mobile-tabs" aria-label="页面切换">
+			<button class="tab active" id="pondTab" type="button" aria-selected="true">池塘</button>
+			<button class="tab" id="tasksTab" type="button" aria-selected="false">今日任务</button>
+		</nav>
+
+		<div class="content-grid">
+			<section class="pond-view" id="pondView" aria-label="专注池塘">
+				<canvas id="pondCanvas" aria-hidden="true"></canvas>
+
+				<div class="pond-heading">
+					<div class="eyebrow">SMALL POND · FOCUS COMPANION</div>
+					<h1>专注鱼塘</h1>
+					<p>今天也留一点时间给自己。</p>
+				</div>
+
+				<div class="fish-badge">鱼篓 · <span id="pondFishCount">0</span></div>
+
+				<section class="focus-dock" aria-label="专注控制">
+					<div class="focus-copy">
+						<div class="focus-status" id="focusStatus">等一条鱼，也等一段安静</div>
+						<div class="focus-timer" id="focusTimer">01:00</div>
+					</div>
+					<div class="focus-controls">
+						<span class="control-caption">专注</span>
+						<div class="duration-group" role="group" aria-label="专注时长">
+							<button class="duration-button" type="button" data-seconds="30" aria-pressed="false">30秒</button>
+							<button class="duration-button active" type="button" data-seconds="60" aria-pressed="true">1分钟</button>
+						</div>
+						<button class="cast-button" id="castButton" type="button">甩杆 · 开始专注</button>
+					</div>
+				</section>
+
+				<div class="catch-overlay" id="catchOverlay" hidden>
+					<div class="catch-card" role="dialog" aria-modal="true" aria-labelledby="catchName">
+						<div class="catch-eyebrow">A LITTLE CATCH</div>
+						<canvas id="catchFish" width="120" height="64" aria-hidden="true"></canvas>
+						<h2 id="catchName">今日鱼获</h2>
+						<div class="catch-meta" id="catchMeta"></div>
+						<p class="catch-note" id="catchNote"></p>
+						<button class="collect-button" id="collectButton" type="button">收进鱼篓</button>
+					</div>
+				</div>
+			</section>
+
+			<aside class="tasks-panel" id="tasksView" aria-label="今日任务">
+				<header class="tasks-heading">
+					<h2>今日任务</h2>
+					<time id="todayLabel"></time>
+				</header>
+
+				<div class="progress-row">
+					<span id="taskProgress">完成了 0 / 1 件小事</span>
+					<span id="treeStage">小树 · 幼芽</span>
+				</div>
+
+				<canvas id="treeCanvas" aria-label="随任务成长的小树"></canvas>
+
+				<form class="task-form" id="taskForm">
+					<label class="sr-only" for="taskInput">添加今日任务</label>
+					<input id="taskInput" type="text" maxlength="52" autocomplete="off" placeholder="写下一件今天想完成的小事…">
+					<button type="submit">添加</button>
+				</form>
+
+				<div class="task-list" id="taskList" aria-live="polite"></div>
+
+				<footer class="tasks-footer">
+					<span>鱼篓 <span id="fishCount">0</span> 条</span>
+					<span class="last-fish" id="lastFish">最近：还没有鱼获</span>
+				</footer>
+			</aside>
 		</div>
-	</div>
+	</main>
 
-	<script src="index.js"></script>
-	<script>
-		const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":997300,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-		const GODOT_THREADS_ENABLED = false;
-		const engine = new Engine(GODOT_CONFIG);
-
-		(function () {
-			const statusOverlay = document.getElementById("status");
-			const statusProgress = document.getElementById("status-progress");
-			const statusNotice = document.getElementById("status-notice");
-			let initializing = true;
-			let statusMode = "";
-
-			function setStatusMode(mode) {
-				if (statusMode === mode || !initializing) {
-					return;
-				}
-				if (mode === "hidden") {
-					statusOverlay.remove();
-					initializing = false;
-					return;
-				}
-				statusOverlay.style.visibility = "visible";
-				statusProgress.style.display = mode === "progress" ? "block" : "none";
-				statusNotice.style.display = mode === "notice" ? "block" : "none";
-				statusMode = mode;
-			}
-
-			function displayFailureNotice(err) {
-				console.error(err);
-				const message = err instanceof Error ? err.message : String(err || "未知加载错误");
-				statusNotice.textContent = message;
-				setStatusMode("notice");
-				initializing = false;
-			}
-
-			const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
-			if (missing.length !== 0) {
-				displayFailureNotice("浏览器缺少游戏运行所需能力：\n" + missing.join("\n"));
-				return;
-			}
-
-			setStatusMode("progress");
-			engine.startGame({
-				onProgress(current, total) {
-					if (current > 0 && total > 0) {
-						statusProgress.value = current;
-						statusProgress.max = total;
-					} else {
-						statusProgress.removeAttribute("value");
-						statusProgress.removeAttribute("max");
-					}
-				},
-			}).then(() => {
-				statusProgress.value = statusProgress.max;
-				setStatusMode("hidden");
-			}, displayFailureNotice);
-		}());
-	</script>
+	<div class="sr-only" id="announcer" aria-live="polite"></div>
+	<script src="app.js" defer></script>
 </body>
 </html>
-
